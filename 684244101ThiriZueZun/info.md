@@ -1,4 +1,4 @@
-#Discrete Mathematic Lab.
+# Discrete Mathematic Lab.
 
 1.Lab1: Propositional Logic Testing
 > Write a program to test the logic found in any textbook.
