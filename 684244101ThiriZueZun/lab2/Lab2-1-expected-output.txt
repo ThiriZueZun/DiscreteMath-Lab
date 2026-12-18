@@ -1,0 +1,104 @@
+
+============================================================
+Activity 1 - Sets and representations
+============================================================
+U = {1,2,3,4,5,6}
+A = {1,2,3}
+B = {3,4,5}
+C = {2,4,6}
+
+Membership, equality, empty set, subset and proper subset:
+  2 is in A: PASS
+  4 is not in A: PASS
+Empty set = {}
+  empty set has size 0: PASS
+A with duplicate input values = {1,2,3}
+  std::set removes duplicates: A == {3,1,2,2,1}: PASS
+Subset candidate S = {1,2}
+  S is a subset of A: PASS
+  S is a proper subset of A: PASS
+  A is a subset of A: PASS
+  A is not a proper subset of A: PASS
+  {1,4} is not a subset of A: PASS
+  includes(A, A) is true: PASS
+
+Power set of A = {1,2,3}:
+  |P(A)| = 8
+  P(A)[0] = {}
+  P(A)[1] = {1}
+  P(A)[2] = {2}
+  P(A)[3] = {1,2}
+  P(A)[4] = {3}
+  P(A)[5] = {1,3}
+  P(A)[6] = {2,3}
+  P(A)[7] = {1,2,3}
+  |P(A)| = 2^|A| = 8: PASS
+
+Cartesian product A x B:
+  A x B = {(1,3), (1,4), (1,5), (2,3), (2,4), (2,5), (3,3), (3,4), (3,5)}
+  |A x B| = 9
+  |A x B| = |A|*|B| = 9: PASS
+
+============================================================
+Activity 2 - Set operations and identities
+============================================================
+Using U = {1,2,3,4,5,6}, A = {1,2,3}, B = {3,4,5}, C = {2,4,6}
+
+Union A U B = {1,2,3,4,5}
+Intersection A n B = {3}
+Difference A - B = {1,2}
+Complement A^c (relative to U) = {4,5,6}
+Symmetric difference A triangle B = {1,2,4,5}
+
+Checks for the basic operations:
+  A U B = {1,2,3,4,5}: PASS
+  A n B = {3}: PASS
+  A - B = {1,2}: PASS
+  A^c = {4,5,6}: PASS
+  A triangle B = {1,2,4,5}: PASS
+
+Verifying set identities:
+  Identity: A U {} = A: PASS
+  Identity: A n U = A: PASS
+  Domination: A U U = U: PASS
+  Domination: A n {} = {}: PASS
+  Idempotent: A U A = A: PASS
+  Idempotent: A n A = A: PASS
+  Double complement: (A^c)^c = A: PASS
+  Commutative: A U B = B U A: PASS
+  Commutative: A n B = B n A: PASS
+  Associative: (A U B) U C = A U (B U C): PASS
+  Associative: (A n B) n C = A n (B n C): PASS
+  Distributive: A n (B U C) = (A n B) U (A n C): PASS
+  Distributive: A U (B n C) = (A U B) n (A U C): PASS
+  De Morgan: (A U B)^c = A^c n B^c: PASS
+  De Morgan: (A n B)^c = A^c U B^c: PASS
+  Absorption: A U (A n B) = A: PASS
+  Absorption: A n (A U B) = A: PASS
+  Complement: A U A^c = U: PASS
+  Complement: A n A^c = {}: PASS
+  Difference: A - B = A n B^c: PASS
+  Symmetric difference: A triangle B = (A - B) U (B - A): PASS
+
+============================================================
+Activity 3 - Cardinality
+============================================================
+|A| = 3, |B| = 3
+Power set: |P(A)| = 8, 2^|A| = 8
+Cartesian product: |A x B| = 9, |A|*|B| = 9
+Union: |A U B| = 5, |A| + |B| - |A n B| = 5
+  |P(A)| = 8: 8 (expected 8) PASS
+  |A x B| = 9: 9 (expected 9) PASS
+  |A U B| = 5: 5 (expected 5) PASS
+  |P(A)| = 2^|A|: PASS
+  |A x B| = |A||B|: PASS
+  |A U B| = |A| + |B| - |A n B|: PASS
+
+Cardinality notes:
+  Two finite sets have equal cardinality if a bijection exists between them.
+  The natural numbers and even natural numbers are countably infinite:
+    n -> 2n is a bijection from {1,2,3,...} to {2,4,6,...}.
+  The real numbers are uncountably infinite (Cantor's diagonal argument).
+  Finite program enumeration cannot establish infinite cardinality.
+
+All checks passed.
